@@ -84,6 +84,21 @@ function gameLoop(state) {
     randomFood(state);
   }
 
+  // ===== HEAD-TO-OPPONENT-BODY COLLISION CHECK =====
+  // If player's head lands on any cell of opponent's body, that player loses.
+  for (let cell of playerTwo.snake) {
+    if (cell.x === playerOne.pos.x && cell.y === playerOne.pos.y) {
+      return 2; // playerOne hit playerTwo's body -> playerTwo wins
+    }
+  }
+
+  for (let cell of playerOne.snake) {
+    if (cell.x === playerTwo.pos.x && cell.y === playerTwo.pos.y) {
+      return 1; // playerTwo hit playerOne's body -> playerOne wins
+    }
+  }
+  // ===== end head-to-opponent-body checks =====
+
   if (playerOne.vel.x || playerOne.vel.y) {
     for (let cell of playerOne.snake) {
       if (cell.x === playerOne.pos.x && cell.y === playerOne.pos.y) {
@@ -108,6 +123,7 @@ function gameLoop(state) {
 
   return false;
 }
+
 
 function randomFood(state) {
   food = {
